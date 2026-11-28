@@ -101,7 +101,7 @@ jobs:
         run: |
           mkdir -p addons/hitboxfixer vis
           cp hbf.cfg hitbox_fix_mm.dll hitbox_fix_mm_i386.so addons/hitboxfixer
-          cp hitbox_vis.dll vis/hitbox_vis.asi
+          [ -f hitbox_vis.dll ] && cp hitbox_vis.dll vis/hitbox_vis.asi || true
           7z a -tzip hitbox_fix-bin-${RELEASE_VERSION}.zip addons vis
 
       - name: Release
