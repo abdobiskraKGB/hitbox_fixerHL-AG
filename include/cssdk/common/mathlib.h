@@ -82,6 +82,13 @@ inline T clamp(T a, T min, T max)
 	return (a > max) ? max : (a < min) ? min : a;
 }
 
+#if defined(_MSC_VER) && !defined(__builtin_bswap16)
+#include <stdlib.h>
+#define __builtin_bswap16 _byteswap_ushort
+#define __builtin_bswap32 _byteswap_ulong
+#define __builtin_bswap64 _byteswap_uint64
+#endif
+
 template <typename T>
 inline T bswap(T s)
 {
