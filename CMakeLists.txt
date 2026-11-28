@@ -104,7 +104,10 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
     set_target_properties(LZ4 PROPERTIES
         MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>"
     )
-    add_subdirectory(vis)
+    # vis (debug visualizer) needs the ReHLDS submodule; build it only when that is present
+    if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/vis/dep/rehlds/rehlds/public/basetypes.h)
+        add_subdirectory(vis)
+    endif()
     set_target_properties(HitboxFix PROPERTIES OUTPUT_NAME "hitbox_fix_mm")
 else()
     set_target_properties(HitboxFix PROPERTIES OUTPUT_NAME "hitbox_fix_mm_i386")
