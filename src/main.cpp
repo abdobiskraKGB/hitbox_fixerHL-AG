@@ -313,10 +313,17 @@ void (PutInServer)(edict_t* pEntity)
   }
   auto host_id = ENTINDEX(pEntity);
 
-  auto m_RequestId = MAKE_REQUESTID(PLID);
   PlayerAnimProcessor[host_id - 1] = {};
-  cvar_requests[m_RequestId] = &PlayerAnimProcessor[host_id - 1];
-  g_engfuncs.pfnQueryClientCvarValue2(pEntity, "hbf_debug_vis", m_RequestId);
+
+  //The query below is only used by the debug visualizer. svc_sendcvarvalue2 does not exist in older clients (protocol 47,
+  //2005-2008 builds such as the original HL 1.1.2.0 / NGHL) - they get kicked with "UserMsg: Not Present on Client 58".
+  //So only ask when debugging is switched on (hbf_debug 1/2), as the experimental branch does (issue #25).
+  if (phf_debug && phf_debug->value)
+  {
+    auto m_RequestId = MAKE_REQUESTID(PLID);
+    cvar_requests[m_RequestId] = &PlayerAnimProcessor[host_id - 1];
+    g_engfuncs.pfnQueryClientCvarValue2(pEntity, "hbf_debug_vis", m_RequestId);
+  }
   RETURN_META(MRES_IGNORED);
 }
 
